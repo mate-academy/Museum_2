@@ -6,3 +6,18 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+.cards--slider {
+  @media (max-width: ($bp-tablet - 1px)) {
+    scroll-snap-type: x mandatory;
+
+    overflow-x: auto;
+    grid-auto-columns: 90%;
+    grid-auto-flow: column;
+    gap: 20px;
+
+    > * {
+      scroll-snap-align: start;
+    }
+  }
+}
