@@ -1,0 +1,44 @@
+.section {
+  display: grid;
+  grid-template-areas:
+    'title'
+    'content'
+    'link';
+  row-gap: 40px;
+  padding-top: 60px;
+
+  @include on-tablet {
+    grid-template-areas:
+      'title link'
+      'content content';
+    grid-template-columns: 1fr auto;
+    column-gap: 30px;
+    align-items: center;
+  }
+
+  @include on-desktop {
+    row-gap: 64px;
+    padding-top: 100px;
+  }
+
+  &__title {
+    grid-area: title;
+    margin: 0;
+
+    @include on-tablet {
+      font-size: 32px;
+    }
+
+    @include on-desktop {
+      font-size: 48px;
+    }
+  }
+
+  &__content {
+    grid-area: content;
+  }
+
+  &__link {
+    grid-area: link;
+  }
+}
