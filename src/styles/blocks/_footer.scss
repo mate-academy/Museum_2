@@ -1,0 +1,72 @@
+.footer {
+  color: $c-white;
+  background-color: $c-background;
+
+  &__container {
+    display: grid;
+    gap: 40px 30px;
+    padding-block: 40px;
+
+    @include on-tablet {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__title {
+    margin: 0 0 24px;
+    font-size: 20px;
+  }
+
+  &__address {
+    font-style: normal;
+  }
+
+  &__list,
+  &__socials {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__socials {
+    display: flex;
+    gap: 10px;
+    margin-top: 32px;
+  }
+
+  &__social,
+  &__up {
+    cursor: pointer;
+    display: block;
+
+    @include hover(transform, translateY(-4px));
+  }
+
+  &__icon {
+    cursor: pointer;
+    display: block;
+  }
+
+  &__link {
+    cursor: pointer;
+    color: inherit;
+    text-decoration: none;
+
+    @include hover(color, $c-main);
+  }
+
+  &__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 70px;
+    align-items: center;
+
+    @include on-tablet {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__up {
+    margin-left: auto;
+  }
+}

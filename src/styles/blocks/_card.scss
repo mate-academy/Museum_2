@@ -1,0 +1,89 @@
+.card {
+  display: flex;
+  flex-direction: column;
+
+  &__picture {
+    cursor: pointer;
+    overflow: hidden;
+    display: block;
+  }
+
+  &__image {
+    cursor: pointer;
+
+    display: block;
+
+    aspect-ratio: 570 / 484;
+    width: 100%;
+
+    object-fit: cover;
+
+    transition: transform $transition-duration;
+  }
+
+  &__picture:hover &__image {
+    transform: scale(1.1);
+  }
+
+  &__date {
+    margin: 24px 0 8px;
+    color: $c-main;
+  }
+
+  &__title {
+    margin: 0 0 16px;
+  }
+
+  &__text {
+    margin: 0 0 24px;
+    color: $c-gray;
+  }
+
+  &__button {
+    margin-top: auto;
+  }
+}
+
+.card--event {
+  @include on-tablet {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, auto) 1fr;
+    column-gap: 30px;
+
+    .card__picture {
+      grid-row: 1 / -1;
+    }
+
+    .card__date {
+      margin-top: 0;
+    }
+
+    .card__text {
+      max-width: 570px;
+      margin-bottom: 48px;
+    }
+
+    .card__button {
+      place-self: start start;
+      margin-top: 0;
+    }
+  }
+
+  @include on-desktop {
+    grid-template-columns: 370px 1fr;
+  }
+}
+
+.card__image--event {
+  aspect-ratio: 370 / 475;
+}
+
+.card__image--news {
+  aspect-ratio: 570 / 370;
+}
+
+.card__date--news {
+  margin-bottom: 0;
+  color: $c-black;
+}
