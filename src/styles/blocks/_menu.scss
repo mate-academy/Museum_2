@@ -1,0 +1,120 @@
+.menu {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  transform: translateX(100%);
+
+  overflow-y: auto;
+
+  color: $c-white;
+
+  visibility: hidden;
+  background-color: $c-background;
+
+  transition:
+    transform $transition-duration,
+    visibility $transition-duration;
+
+  &:target {
+    transform: none;
+    visibility: visible;
+  }
+
+  &__content {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 100%;
+    padding-bottom: 40px;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    margin: 48px 0;
+
+    font-style: normal;
+
+    @include on-tablet {
+      flex-direction: row;
+      gap: 60px;
+    }
+  }
+
+  &__info-item {
+    margin: 0;
+  }
+
+  &__info-value {
+    display: block;
+    font-weight: 700;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: flex-start;
+
+    margin: 0 0 40px;
+    padding: 0 0 32px;
+    border-bottom: 1px solid rgba($c-white, 0.4);
+
+    list-style: none;
+
+    @include on-desktop {
+      gap: 48px;
+      width: 570px;
+    }
+  }
+
+  &__link {
+    @extend %h4;
+
+    cursor: pointer;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+
+    @include hover(text-decoration-color, $c-white);
+
+    @include on-tablet {
+      font-size: 40px;
+    }
+
+    @include on-desktop {
+      font-size: 48px;
+    }
+  }
+
+  &__button {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__image {
+    display: none;
+
+    @include on-tablet {
+      display: block;
+      align-self: flex-end;
+      max-width: 100%;
+      margin-bottom: -40px;
+    }
+
+    @include on-desktop {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      margin: 0;
+    }
+  }
+}
+
+.menu__language {
+  display: block;
+}

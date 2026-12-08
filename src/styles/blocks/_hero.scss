@@ -1,0 +1,76 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  padding-top: 60px;
+
+  @include on-desktop {
+    position: relative;
+    min-height: 720px;
+    padding-top: 112px;
+  }
+
+  &__period {
+    margin: 0 0 16px;
+  }
+
+  &__title {
+    margin: 0 0 24px;
+  }
+
+  &__text {
+    max-width: 440px;
+    margin: 0 0 40px;
+
+    @include on-desktop {
+      margin-bottom: 56px;
+    }
+  }
+
+  &__button {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__image {
+    display: block;
+    align-self: center;
+
+    width: 100%;
+    max-width: 625px;
+    margin-top: 40px;
+
+    @include on-desktop {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      margin: 0;
+    }
+  }
+
+  &__dates {
+    display: none;
+
+    @include on-desktop {
+      position: absolute;
+      bottom: 40px;
+      left: 55px;
+
+      display: flex;
+      gap: 20px;
+      align-items: center;
+
+      width: 570px;
+      margin: 0;
+
+      font-family: $font-title;
+      font-size: 14px;
+      font-weight: 700;
+
+      &::after {
+        content: '';
+        flex: 1;
+        border-top: 1px solid rgba($c-white, 0.4);
+      }
+    }
+  }
+}
