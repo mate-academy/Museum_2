@@ -1,13 +1,13 @@
 
 .plan-visit {
   position: relative;
-
   overflow: hidden;
   display: flex;
 
-  width: 1280px;
+  width: 100%;
+  max-width: none;
   height: 800px;
-  margin: 110px auto 0;
+  margin: 110px 0 0;
 
   background-color: #3f5252;
 
@@ -22,6 +22,7 @@
     height: 800px;
 
     object-fit: cover;
+    object-position: center;
   }
 
   &__content {
@@ -32,7 +33,7 @@
   &__title {
     position: absolute;
     top: 205px;
-    left: 555px;
+    left: calc((100% - 1280px) / 2 + 555px);
 
     display: flex;
     flex-direction: column;
@@ -55,7 +56,7 @@
   &__description {
     position: absolute;
     top: 415px;
-    left: 555px;
+    left: calc((100% - 1280px) / 2 + 555px);
 
     width: 470px;
     height: 70px;
@@ -69,11 +70,9 @@
   }
 
   &__button {
-    cursor: pointer;
-
     position: absolute;
     top: 535px;
-    left: 555px;
+    left: calc((100% - 1280px) / 2 + 555px);
 
     display: flex;
     align-items: center;
@@ -91,6 +90,7 @@
     text-decoration: none;
 
     background: #cd4d31;
+    cursor: pointer;
 
     transition: background-color 0.3s ease;
 
