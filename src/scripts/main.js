@@ -44,9 +44,5 @@ if (subscribeForm) {
     }
 
     subscribeForm.reset();
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
   });
 }
