@@ -1,0 +1,381 @@
+
+.burger-menu[hidden] {
+  display: none;
+}
+
+.burger-menu {
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  overflow: hidden;
+  width: 1280px;
+  height: 800px;
+  color: #f1f5f4;
+  background: #3f5252;
+
+  &__logo {
+    position: absolute;
+    top: 26px;
+    left: 56px;
+    display: block;
+    width: 124px;
+    height: 37px;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+
+    &:hover {
+      opacity: 0.8;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__close {
+    position: absolute;
+    top: 30px;
+    left: 1119px;
+    display: block;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+
+    &:hover {
+      opacity: 0.7;
+    }
+
+    img {
+      display: block;
+      width: 30px;
+      height: 30px;
+    }
+  }
+
+  &__language {
+    position: absolute;
+    top: 33px;
+    left: 1190px;
+    display: block;
+    width: 35px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+
+    &:hover {
+      opacity: 0.7;
+    }
+
+    img {
+      display: block;
+      width: 35px;
+      height: 24px;
+    }
+  }
+
+  &__info {
+    position: absolute;
+    top: 103px;
+    left: 55px;
+    display: flex;
+    width: 424px;
+    height: 44px;
+    color: #f1f5f4;
+  }
+
+  &__schedule,
+  &__address {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 44px;
+  }
+
+  &__schedule {
+    width: 117px;
+    margin-right: 83px;
+  }
+
+  &__address {
+    width: 224px;
+  }
+
+  &__label {
+    display: block;
+    height: 20px;
+    font-family: Raleway, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 140%;
+    white-space: nowrap;
+  }
+
+  &__value {
+    display: block;
+    height: 24px;
+    font-family: Raleway, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 150%;
+    white-space: nowrap;
+  }
+
+  &__navigation {
+    position: absolute;
+    top: 217px;
+    left: 55px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  &__link {
+    display: block;
+    width: 570px;
+    height: 58px;
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 120%;
+    color: #f1f5f4;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+
+    &:hover {
+      opacity: 0.7;
+    }
+
+    &--events {
+      position: absolute;
+      top: 118px;
+      left: 0;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 8px;
+    }
+  }
+
+  &__cursor {
+    pointer-events: none;
+    position: absolute;
+    top: 160px;
+    left: 146px;
+    display: block;
+    width: 32px;
+    height: 32px;
+    filter: drop-shadow(0 1px 2px #00000040);
+  }
+
+  &__link:nth-of-type(3) {
+    position: absolute;
+    top: 236px;
+    left: 0;
+  }
+
+  &__line {
+    position: absolute;
+    top: 571px;
+    left: 57px;
+    width: 570px;
+    height: 1px;
+    opacity: 0.3;
+    background: #f1f5f4;
+  }
+
+  &__ticket {
+    position: absolute;
+    top: 632px;
+    left: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 270px;
+    height: 60px;
+    font-family: Raleway, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 100%;
+    color: #f1f5f4;
+    text-align: center;
+    text-decoration: none;
+    background: #cd4d31;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background: #b94027;
+    }
+  }
+
+  &__image {
+    position: absolute;
+    top: 103px;
+    left: 656px;
+    display: block;
+    width: 624px;
+    height: 697px;
+    object-fit: cover;
+  }
+}
+
+body.menu-is-open {
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .burger-menu {
+    top: 0;
+    right: 0;
+    left: 0;
+    transform: none;
+    overflow: hidden auto;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 600px;
+    padding: 0;
+    background: #3f5252;
+
+    &__logo {
+      top: 22px;
+      left: 16px;
+      width: 124px;
+      height: 37px;
+    }
+
+    &__close {
+      top: 23px;
+      right: 20px;
+      left: auto;
+      width: 26px;
+      height: 26px;
+
+      img {
+        width: 26px;
+        height: 26px;
+      }
+    }
+
+    &__language {
+      top: 25px;
+      right: 60px;
+      left: auto;
+      width: 35px;
+      height: 24px;
+
+      img {
+        width: 35px;
+        height: 24px;
+      }
+    }
+
+    &__info {
+      top: 100px;
+      right: 16px;
+      left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      width: auto;
+      height: auto;
+    }
+
+    &__schedule,
+    &__address {
+      width: 100%;
+      height: auto;
+      margin: 0;
+    }
+
+    &__label {
+      height: auto;
+      font-size: 14px;
+      line-height: 140%;
+    }
+
+    &__value {
+      height: auto;
+      font-size: 16px;
+      line-height: 150%;
+      white-space: normal;
+    }
+
+    &__navigation {
+      top: 260px;
+      right: 16px;
+      left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: flex-start;
+      width: auto;
+    }
+
+    &__link {
+      position: relative;
+      top: auto;
+      left: auto;
+      width: 100%;
+      height: auto;
+      font-size: 19px;
+      line-height: 130%;
+      white-space: normal;
+
+      &--events {
+        position: relative;
+        top: auto;
+        left: auto;
+        text-underline-offset: 5px;
+      }
+    }
+
+    &__link:nth-of-type(3) {
+      position: relative;
+      top: auto;
+      left: auto;
+    }
+
+    &__cursor {
+      display: none;
+    }
+
+    &__line {
+      top: 408px;
+      right: auto;
+      left: 20px;
+      width: 280px;
+      height: 1px;
+      margin: 0;
+      opacity: 1;
+      background: #f1f5f4;
+    }
+
+    &__ticket {
+      top: 441px;
+      right: 20px;
+      left: 20px;
+      width: auto;
+      max-width: none;
+      height: 55px;
+      font-size: 16px;
+    }
+
+    &__image {
+      display: none;
+    }
+  }
+}
