@@ -1,0 +1,89 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  &__image {
+    cursor: pointer;
+
+    aspect-ratio: 4 / 5;
+    width: 100%;
+    margin-bottom: 20px;
+
+    object-fit: cover;
+
+    @include hover(transform, scale(1.03));
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  &__date {
+    @extend %text-main;
+
+    margin-bottom: 10px;
+    color: $c-main;
+  }
+
+  &__title {
+    @extend %h4;
+
+    margin-bottom: 20px;
+  }
+
+  &__text {
+    @extend %text-additional;
+
+    margin-bottom: 30px;
+    color: $c-gray;
+
+    @include on-tablet {
+      margin-bottom: 40px;
+    }
+  }
+
+  &__button {
+    margin-top: auto;
+  }
+
+  &--event {
+    @include grid;
+
+    align-items: start;
+
+    .card__text {
+      @include on-tablet {
+        margin-bottom: 50px;
+      }
+    }
+
+    .card__image {
+      @include span(2, 3, 4);
+
+      @include on-tablet {
+        margin-bottom: 0;
+      }
+    }
+
+    .card__body {
+      @include span(2, 3, 5);
+
+      @include on-desktop {
+        display: grid;
+        grid-template-columns: subgrid;
+        grid-template-rows: auto auto 1fr auto;
+
+        > * {
+          grid-column: 1 / -1;
+        }
+
+        .card__button {
+          grid-column: 1 / span 3;
+        }
+      }
+    }
+  }
+}

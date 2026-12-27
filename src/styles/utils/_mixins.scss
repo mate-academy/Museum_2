@@ -1,6 +1,74 @@
+@mixin button-reset {
+  cursor: pointer;
+
+  padding: 0;
+  border: 0;
+
+  color: inherit;
+
+  background: none;
+}
+
 @mixin hover($_property, $_toValue) {
   transition: #{$_property} 0.3s;
   &:hover {
     #{$_property}: $_toValue;
+  }
+}
+
+@mixin on-tablet {
+  @media (min-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin on-desktop {
+  @media (min-width: $bp-desktop) {
+    @content;
+  }
+}
+
+@mixin container {
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding-right: $grid-margin-mobile;
+  padding-left: $grid-margin-mobile;
+
+  @include on-tablet {
+    padding-right: $grid-margin-tablet;
+    padding-left: $grid-margin-tablet;
+  }
+
+  @include on-desktop {
+    padding-right: $grid-margin-desktop;
+    padding-left: $grid-margin-desktop;
+  }
+}
+
+@mixin grid {
+  display: grid;
+  grid-template-columns: repeat($grid-columns-mobile, minmax(0, 1fr));
+  column-gap: $grid-gutter-mobile;
+
+  @include on-tablet {
+    grid-template-columns: repeat($grid-columns-tablet, minmax(0, 1fr));
+    column-gap: $grid-gutter-tablet;
+  }
+
+  @include on-desktop {
+    grid-template-columns: repeat($grid-columns-desktop, minmax(0, 1fr));
+    column-gap: $grid-gutter-desktop;
+  }
+}
+
+@mixin span($mobile, $tablet: $mobile, $desktop: $tablet) {
+  grid-column: span $mobile;
+
+  @include on-tablet {
+    grid-column: span $tablet;
+  }
+
+  @include on-desktop {
+    grid-column: span $desktop;
   }
 }

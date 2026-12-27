@@ -1,0 +1,79 @@
+.header {
+  color: $c-white;
+  background: $c-background;
+
+  &__inner {
+    @include grid;
+
+    align-items: center;
+    padding-top: 20px;
+    padding-bottom: 20px;
+
+    @include on-desktop {
+      padding-top: 26px;
+      padding-bottom: 26px;
+    }
+  }
+
+  &__logo {
+    @include span(1, 3, 6);
+
+    justify-self: start;
+  }
+
+  &__logo-img {
+    width: 124px;
+    height: auto;
+  }
+
+  &__actions {
+    @include span(1, 3, 6);
+
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-self: end;
+  }
+
+  &__burger,
+  &__lang {
+    @include button-reset;
+    @include hover(color, $c-main);
+  }
+
+  &__burger {
+    display: flex;
+
+    svg {
+      @include on-tablet {
+        width: 30px;
+        height: 30px;
+      }
+    }
+  }
+
+  &__lang {
+    @extend %text-main;
+
+    display: none;
+    gap: 4px;
+    align-items: center;
+    font-weight: 500;
+
+    @include on-tablet {
+      display: flex;
+    }
+  }
+
+  &__logo,
+  &__burger,
+  &__lang {
+    transition:
+      transform 0.3s,
+      color 0.3s;
+
+    &:hover {
+      transform: scale(1.15);
+    }
+  }
+}

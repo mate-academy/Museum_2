@@ -1,0 +1,256 @@
+.menu {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+
+  overflow-y: auto;
+  display: none;
+
+  color: $c-white;
+
+  background: $c-background;
+
+  &--open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__container {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  &__top {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+
+    margin: 20px 0;
+    padding-bottom: 10px;
+
+    @include on-desktop {
+      margin: 0;
+      padding-top: 26px;
+      padding-bottom: 40px;
+    }
+  }
+
+  &__logo-img {
+    width: 124px;
+    height: auto;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+
+    @include on-tablet {
+      gap: 44px;
+    }
+  }
+
+  &__close,
+  &__lang {
+    @include button-reset;
+    @include hover(color, $c-main);
+
+    display: flex;
+    align-items: center;
+  }
+
+  &__close {
+    svg {
+      @include on-tablet {
+        width: 30px;
+        height: 30px;
+      }
+    }
+  }
+
+  &__lang {
+    @extend %text-main;
+
+    gap: 4px;
+    order: -1;
+    font-weight: 500;
+
+    @include on-tablet {
+      order: 0;
+    }
+  }
+
+  &__logo,
+  &__close,
+  &__lang {
+    transition:
+      transform 0.3s,
+      color 0.3s;
+
+    &:hover {
+      transform: scale(1.15);
+    }
+  }
+
+  &__inner {
+    @include grid;
+
+    flex: 1;
+    align-items: start;
+    padding-bottom: 40px;
+
+    @include on-tablet {
+      grid-template-rows: auto 1fr;
+      padding-bottom: 0;
+    }
+
+    @include on-desktop {
+      grid-template-rows: 1fr;
+    }
+  }
+  &__content {
+    @include span(2, 6);
+
+    display: grid;
+    grid-row: 1;
+    grid-template-columns: subgrid;
+    gap: 40px;
+    align-content: start;
+
+    @include on-tablet {
+      gap: 50px;
+    }
+
+    @include on-desktop {
+      gap: 0;
+    }
+  }
+
+  &__info {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    gap: 20px;
+
+    @include on-desktop {
+      margin-bottom: 70px;
+    }
+  }
+
+  &__info-block {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-direction: column;
+
+    @include on-tablet {
+      &:first-child {
+        grid-column: 1 / span 2;
+      }
+
+      &:last-child {
+        grid-column: 3 / span 4;
+      }
+    }
+  }
+
+  &__label {
+    @extend %text-additional;
+
+    opacity: 0.6;
+  }
+
+  &__value {
+    @extend %text-main;
+
+    font-weight: 600;
+  }
+
+  &__list {
+    display: grid;
+    grid-column: 1 / -1;
+    gap: 20px;
+
+    padding-bottom: 40px;
+    border-bottom: 1px solid $c-white;
+
+    @include on-tablet {
+      gap: 30px;
+    }
+
+    @include on-desktop {
+      gap: 60px;
+      padding-bottom: 60px;
+    }
+  }
+
+  &__link {
+    @extend %heading;
+
+    font-size: 20px;
+    line-height: 1.25;
+
+    @include hover(color, $c-main);
+
+    @include on-tablet {
+      font-size: 48px;
+    }
+
+    @include on-desktop {
+      &:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 5px;
+      }
+    }
+  }
+
+  &__button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    white-space: nowrap;
+
+    @include on-desktop {
+      margin-top: 60px;
+    }
+  }
+
+  &__picture {
+    display: none;
+
+    @include on-tablet {
+      display: block;
+      grid-column: 2 / span 4;
+      grid-row: 2;
+      place-self: end center;
+
+      max-width: 422px;
+      padding-top: 30px;
+    }
+
+    @include on-desktop {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+
+      max-width: none;
+      height: 80%;
+      padding-top: 0;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: auto;
+
+    @include on-desktop {
+      width: auto;
+      height: 100%;
+    }
+  }
+}

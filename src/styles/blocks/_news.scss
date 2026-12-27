@@ -1,0 +1,52 @@
+.news {
+  padding-top: 60px;
+
+  @include on-tablet {
+    padding-top: 80px;
+  }
+
+  &__inner {
+    @include grid;
+
+    align-items: center;
+  }
+
+  &__title {
+    @extend %h3;
+
+    @include span(2, 4, 6);
+
+    grid-row: 1;
+  }
+
+  &__list {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: subgrid;
+    row-gap: 60px;
+
+    margin-top: 60px;
+  }
+
+  &__item {
+    @include span(2, 3, 6);
+  }
+
+  &__all {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: 30px;
+
+    @include on-tablet {
+      grid-column: 5 / span 2;
+      grid-row: 1;
+      justify-self: end;
+      margin-top: 0;
+    }
+
+    @include on-desktop {
+      grid-column: 10 / span 3;
+    }
+  }
+}

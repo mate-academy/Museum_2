@@ -1,0 +1,133 @@
+.hero {
+  position: relative;
+  color: $c-white;
+  background: $c-background;
+
+  &__inner {
+    @include grid;
+
+    padding-top: 50px;
+
+    @include on-tablet {
+      padding-top: 100px;
+    }
+
+    @include on-desktop {
+      min-height: 713px;
+      padding-top: 90px;
+    }
+  }
+
+  &__content {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-template-rows: repeat(4, auto) 1fr;
+    margin-bottom: 40px;
+
+    > * {
+      grid-column: 1 / -1;
+    }
+
+    @include span(2, 6, 6);
+
+    @include on-tablet {
+      margin-bottom: 70px;
+    }
+
+    @include on-desktop {
+      grid-row: 1;
+      align-self: stretch;
+      margin-bottom: 0;
+      padding-bottom: 50px;
+    }
+  }
+
+  &__date {
+    @extend %text-additional;
+
+    margin-bottom: 10px;
+  }
+
+  &__title {
+    @extend %h1;
+
+    max-width: 280px;
+    margin-bottom: 30px;
+
+    @include on-tablet {
+      max-width: 569px;
+      margin-bottom: 20px;
+    }
+  }
+
+  &__text {
+    @extend %text-main;
+
+    max-width: 267px;
+    margin-bottom: 40px;
+
+    @include on-tablet {
+      max-width: 330px;
+      margin-bottom: 50px;
+    }
+
+    @include on-desktop {
+      max-width: 569px;
+      margin-bottom: 80px;
+    }
+  }
+
+  &__period {
+    @extend %h6;
+
+    display: none;
+
+    @include on-desktop {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+
+      width: 100%;
+      margin-top: auto;
+
+      &::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: $c-white;
+      }
+    }
+  }
+
+  &__button {
+    font-weight: 400;
+
+    @include on-tablet {
+      grid-column: 1 / span 3;
+    }
+  }
+
+  &__image {
+    grid-column: 1 / -1;
+    place-self: end center;
+    max-width: 244px;
+    height: auto;
+
+    @include on-tablet {
+      justify-self: center;
+      max-width: 460px;
+    }
+
+    @include on-desktop {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+
+      width: 625px;
+      max-width: none;
+      height: 663px;
+
+      object-fit: cover;
+    }
+  }
+}

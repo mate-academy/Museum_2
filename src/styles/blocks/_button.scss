@@ -1,0 +1,60 @@
+.button {
+  @extend %text-button;
+
+  cursor: pointer;
+
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+
+  padding: 21px 24px;
+  border: 1px solid transparent;
+
+  &--primary {
+    width: 100%;
+    max-width: 100%;
+    color: $c-white;
+    background: $c-main;
+
+    @include hover(background, $c-main-hover);
+
+    &:active {
+      background: $c-main-pressed;
+    }
+
+    &:disabled {
+      pointer-events: none;
+      background: $c-main-disabled;
+    }
+  }
+
+  &--secondary {
+    width: 100%;
+    border-color: currentColor;
+    color: $c-main;
+    background: transparent;
+
+    @include hover(color, $c-main-hover);
+
+    &:active {
+      color: $c-main-pressed;
+    }
+
+    &:disabled {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+
+    width: 16px;
+    height: 14px;
+
+    background-color: currentColor;
+
+    mask: url('../images/icons/arrow.svg') center / contain no-repeat;
+  }
+}
