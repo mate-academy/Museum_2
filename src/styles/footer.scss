@@ -1,0 +1,140 @@
+.footer {
+  background: $background;
+  padding: 34px 0 30px;
+
+  @include on-tablet {
+    padding: 50px 0 30px;
+  }
+
+  &__info {
+    @include page-grid;
+
+    row-gap: 50px;
+    margin-bottom: 60px;
+
+    @include on-tablet {
+      row-gap: 0;
+    }
+
+    @include on-desktop {
+      margin-bottom: 70px;
+    }
+  }
+
+  &__content {
+    position: relative;
+  }
+
+  &__contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    grid-column: 1 / -1;
+
+    @include on-tablet {
+      gap: 30px;
+      grid-column: span 2;
+    }
+  }
+
+  &__address {
+    @include on-tablet {
+      margin-bottom: 20px;
+    }
+  }
+
+  &__title {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 150%;
+    color: $white;
+
+    @include on-tablet {
+      font-size: 20px;
+    }
+  }
+
+  &__list-link,
+  &__list-item {
+    font-family: Raleway, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 150%;
+    color: $white;
+    white-space: nowrap;
+  }
+
+  &__icons {
+    display: flex;
+    gap: 20px;
+  }
+
+  &__timetable {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    grid-column: 1 / -1;
+
+    @include on-tablet {
+      gap: 30px;
+      grid-column: span 2;
+    }
+
+    @include on-desktop {
+      grid-column: 5 / 7;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    grid-column: 1 / -1;
+
+    @include on-tablet {
+      gap: 30px;
+      grid-column: 5;
+    }
+
+    @include on-desktop {
+      grid-column: 9;
+    }
+
+    &-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+
+      @include on-tablet {
+        gap: 10px;
+      }
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    gap: 22px;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 140%;
+    color: $white;
+    white-space: nowrap;
+
+    @include on-desktop {
+      gap: 102px;
+    }
+  }
+
+  &__arrow {
+    background: url(../images/scroll\ up.svg);
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 30px;
+    height: 30px;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    @include hover(transform, scale(1.2));
+  }
+}
