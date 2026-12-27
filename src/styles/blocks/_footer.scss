@@ -1,0 +1,150 @@
+.footer {
+  padding-top: 34px;
+  padding-bottom: 30px;
+  color: $c-white;
+  background: $c-background;
+
+  @include on-tablet {
+    padding-top: 50px;
+  }
+
+  &__inner {
+    @include grid;
+
+    row-gap: 0;
+    align-items: center;
+
+    @include on-tablet {
+      row-gap: 40px;
+    }
+  }
+
+  &__column {
+    @extend %text-additional;
+
+    grid-column: 1 / -1;
+    align-self: start;
+
+    @include on-tablet {
+      grid-column: span 2;
+    }
+
+    @include on-desktop {
+      grid-column: span 4;
+    }
+  }
+
+  &__title {
+    @extend %h5;
+
+    margin-bottom: 10px;
+
+    @include on-tablet {
+      margin-bottom: 30px;
+    }
+  }
+
+  &__schedule,
+  &__menu {
+    margin-top: 50px;
+
+    @include on-tablet {
+      margin-top: 0;
+    }
+  }
+
+  &__copy,
+  &__terms,
+  &__up {
+    margin-top: 60px;
+
+    @include on-tablet {
+      margin-top: 0;
+    }
+  }
+
+  &__address {
+    font-style: normal;
+  }
+
+  &__socials {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+
+    @include on-tablet {
+      margin-top: 50px;
+    }
+  }
+
+  &__social {
+    display: block;
+
+    @include hover(transform, scale(1.15));
+  }
+
+  &__link {
+    @include hover(color, $c-main);
+  }
+
+  &__copy,
+  &__terms {
+    @extend %text-additional;
+
+    grid-row: 4;
+
+    @include on-tablet {
+      grid-row: 2;
+    }
+  }
+
+  &__copy {
+    grid-column: 1;
+
+    @include on-tablet {
+      grid-column: 1;
+    }
+
+    @include on-desktop {
+      grid-column: 1 / span 2;
+    }
+  }
+
+  &__terms {
+    grid-column: 2;
+
+    @include on-tablet {
+      grid-column: 2 / span 2;
+    }
+
+    @include on-desktop {
+      grid-column: 3 / span 2;
+    }
+  }
+
+  &__up {
+    transform: rotate(-90deg);
+
+    grid-column: 2;
+    grid-row: 4;
+    justify-self: end;
+
+    width: 20px;
+    height: 20px;
+
+    background-color: currentColor;
+
+    mask: url('../images/icons/arrow.svg') center / contain no-repeat;
+
+    transition: background-color 0.3s;
+
+    &:hover {
+      background-color: $c-main;
+    }
+
+    @include on-tablet {
+      grid-column: -2;
+      grid-row: 2;
+    }
+  }
+}
