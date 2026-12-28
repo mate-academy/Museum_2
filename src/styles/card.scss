@@ -1,0 +1,98 @@
+.card {
+  &__img {
+    display: block;
+    margin: 0 auto 20px;
+    width: 100%;
+    height: 356px;
+    object-fit: cover;
+    border-radius: 10px;
+    @include hover(transform, scale(0.9));
+
+    @include on-tablet {
+      height: 420px;
+      margin: 0 auto 30px;
+    }
+
+    @include on-desktop {
+      height: 484px;
+      margin: 0 auto 20px;
+    }
+  }
+
+  &__date {
+    display: block;
+    font-family: Raleway, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 150%;
+    color: $orange-color;
+    margin-bottom: 10px;
+  }
+
+  &__title {
+    margin-bottom: 20px;
+
+    &--second {
+      @include on-tablet {
+        margin-bottom: 50px;
+      }
+
+      @include on-desktop {
+        margin-bottom: 20px;
+      }
+    }
+  }
+
+  &__description {
+    font-family: Raleway, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 150%;
+    color: $gray;
+    margin-bottom: 30px;
+
+    @include on-tablet {
+      margin-bottom: 40px;
+    }
+
+    @include on-desktop {
+      margin-bottom: 50px;
+    }
+  }
+
+  &--news {
+    .card {
+      &__img {
+        height: 281px;
+
+        @include on-tablet {
+          height: 330px;
+        }
+
+        @include on-desktop {
+          height: 370px;
+        }
+      }
+
+      &__date {
+        font-size: 14px;
+        line-height: 140%;
+        color: $black;
+      }
+
+      &__title {
+        font-size: 20px;
+        margin-bottom: 20px;
+
+        @include on-tablet {
+          margin-bottom: 18px;
+          line-height: 150%;
+        }
+      }
+
+      &__description {
+        margin-bottom: 0;
+      }
+    }
+  }
+}

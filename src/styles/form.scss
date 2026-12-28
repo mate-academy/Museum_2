@@ -1,0 +1,37 @@
+.form {
+  width: 100%;
+  max-width: 280px;
+
+  @include on-tablet {
+    max-width: 450px;
+  }
+
+  @include on-desktop {
+    max-width: 470px;
+  }
+
+  &__input {
+    border: none;
+    border-bottom: 1px solid $black;
+    outline: none;
+    transition: border 0.3s;
+
+    &::placeholder {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 150%;
+      color: $black;
+      transition: color 0.3s;
+    }
+
+    &:hover,
+    &:focus {
+      border-bottom-color: $orange-color;
+    }
+
+    &:hover::placeholder,
+    &:focus::placeholder {
+      color: $orange-color;
+    }
+  }
+}

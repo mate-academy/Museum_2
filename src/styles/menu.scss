@@ -1,0 +1,135 @@
+.page__menu {
+  min-height: 100vh;
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+
+  overflow-y: auto;
+  background: $background;
+
+  pointer-events: none;
+
+  transform: translateX(-100%);
+
+  opacity: 0;
+
+  transition: all 0.3s;
+
+  &__content {
+    @include content-padding-inline;
+
+    display: flex;
+    flex-direction: column;
+  }
+
+  &:target {
+    pointer-events: all;
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  &__bottom {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    row-gap: 40px;
+
+    @include on-tablet {
+      row-gap: 50px;
+      margin-bottom: 30px;
+    }
+
+    @include on-desktop {
+      row-gap: 60px;
+      margin-bottom: 0;
+    }
+  }
+
+  &__timetable {
+    font-family: Raleway, sans-serif;
+    color: $white;
+
+    &-text {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 140%;
+    }
+
+    &-value {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 150%;
+    }
+  }
+
+  &__address {
+    font-family: Raleway, sans-serif;
+    color: $white;
+
+    &-text {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 140%;
+    }
+
+    &-value {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 150%;
+    }
+  }
+
+  &__top {
+    margin-bottom: 10px;
+
+    @include on-tablet {
+      margin-bottom: 30px;
+    }
+
+    @include on-desktop {
+      margin-bottom: 40px;
+    }
+  }
+
+  &__line {
+    height: 1px;
+    background-color: $white;
+    width: 100%;
+
+    @include on-desktop {
+      width: 570px;
+    }
+  }
+
+  &__contacts {
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+
+    @include on-tablet {
+      flex-direction: row;
+      column-gap: 123px;
+    }
+  }
+
+  &__img {
+    @include on-tablet {
+      display: block;
+      background: url('../images/img_menu.png') center / cover no-repeat;
+      width: 422px;
+      height: 466px;
+      margin: 0 auto;
+    }
+
+    @include on-desktop {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 624px;
+      height: 697px;
+      margin: 0;
+    }
+  }
+}

@@ -1,0 +1,88 @@
+.button {
+  box-sizing: border-box;
+  display: block;
+  width: 280px;
+  height: $button-height;
+  line-height: $button-height;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  max-width: 100%;
+
+  &--primary {
+    background-color: $orange-color;
+    color: $white;
+    @include hover(background-color, $button-hover);
+
+    &:active {
+      background-color: $button-active;
+    }
+
+    &:disabled {
+      background-color: $button-disabled;
+    }
+
+    @include on-tablet {
+      width: 330px;
+    }
+  }
+
+  &--secondary {
+    position: relative;
+    color: $orange-color;
+    border: 1px solid $orange-color;
+    transition: all 0.3s;
+    padding-right: 28px;
+
+    &::after {
+      content: '';
+      background-image: url('../images/arrow.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      width: 20px;
+      height: 20px;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      margin-left: 8px;
+    }
+
+    &:hover {
+      border: 1px solid $button-secondary-hover;
+      color: $button-secondary-hover;
+    }
+
+    &:active {
+      border: 1px solid $button-active;
+      color: $button-active;
+    }
+  }
+
+  @include on-desktop {
+    width: 270px;
+  }
+
+  &--form {
+    border: none;
+    cursor: pointer;
+  }
+}
+
+.section__button {
+  &--mobile {
+    margin: 0 auto;
+
+    @include on-tablet {
+      display: none;
+    }
+  }
+
+  &--desktop {
+    display: none;
+
+    @include on-tablet {
+      display: block;
+      width: 210px;
+    }
+  }
+}
