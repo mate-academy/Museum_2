@@ -1,0 +1,214 @@
+.footer {
+  background-color: $color-bg;
+  color: $color-primary;
+
+  &__content {
+    @include page-grid;
+
+    display: grid;
+    row-gap: 50px;
+    padding-top: 34px;
+    padding-bottom: 30px;
+
+    @include on-tablet {
+      padding-top: 50px;
+    }
+  }
+
+  &__title {
+    @include text-h6;
+
+    margin-bottom: 10px;
+
+    @include on-tablet {
+      margin-bottom: 30px;
+    }
+  }
+
+  &__contacts {
+    grid-column: 1 / -1;
+
+    @include on-tablet {
+      grid-column: 1 / 3;
+    }
+  }
+
+  &__address {
+    margin-bottom: 30px;
+    font-style: normal;
+
+    @include text-main;
+
+    @include on-desktop {
+      margin-bottom: 50px;
+    }
+  }
+
+  &__address-tel {
+    text-decoration: none;
+    color: $color-primary;
+  }
+
+  &__address-text {
+    text-decoration: none;
+    color: $color-primary;
+  }
+
+  &__socials {
+    display: flex;
+    gap: 20px;
+  }
+
+  &__socials-link-facebook,
+  &__socials-link-twitter,
+  &__socials-link-telegram,
+  &__socials-link-instagram {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+    transition: transform $effectDuration ease;
+
+    @include hover(transform, scale(1.05));
+  }
+
+  &__socials-link-facebook {
+    background-image: url(../images/facebook-w.svg);
+  }
+
+  &__socials-link-twitter {
+    background-image: url(../images/twitter-w.svg);
+  }
+
+  &__socials-link-telegram {
+    background-image: url(../images/telegram-w.svg);
+  }
+
+  &__socials-link-instagram {
+    background-image: url(../images/instagram-w.svg);
+  }
+
+  &__schedule {
+    grid-column: 1 / -1;
+
+    @include on-tablet {
+      grid-column: 3 /5;
+    }
+
+    @include on-desktop {
+      grid-column: 5 / 8;
+    }
+  }
+
+  &__schedule-list {
+    list-style: none;
+    padding: 0;
+    @include text-main;
+  }
+
+  &__nav {
+    grid-column: 1 / -1;
+
+    @include on-tablet {
+      grid-column: 5 / 7;
+    }
+
+    @include on-desktop {
+      grid-column: 9 / 11;
+    }
+  }
+
+  &__nav-list {
+    display: grid;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+
+    @include text-main;
+
+    @include on-tablet {
+      gap: 10px;
+    }
+  }
+
+  &__nav-link {
+    color: $color-primary;
+    text-decoration: none;
+  }
+
+  &__nav-item {
+    cursor: pointer;
+    transition: transform $effectDuration ease;
+
+    @include hover(transform, scale(1.05));
+  }
+
+  &__bottom {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    @include on-tablet {
+      @include page-grid;
+
+      align-items: center;
+    }
+  }
+
+  &__policy {
+    list-style: none;
+    text-decoration: none;
+    color: inherit;
+    white-space: nowrap;
+
+    @include text-additional;
+
+    @include on-tablet {
+      grid-column: 2 / 4;
+    }
+
+    @include on-desktop {
+      grid-column: 3 / 5;
+    }
+  }
+
+  &__copyright {
+    margin: 0;
+    white-space: nowrap;
+
+    @include text-additional;
+
+    @include on-tablet {
+      grid-column: 1 / 2;
+    }
+
+    @include on-desktop {
+      grid-column: 1 / 3;
+    }
+  }
+
+  &__up-button {
+    margin-left: auto;
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background-image: url(../images/scroll\ up.svg);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+    transition: transform $effectDuration ease;
+
+    @include hover(transform, scale(1.05));
+
+    @include on-tablet {
+      margin-left: 0;
+      grid-column: -2 / -1;
+      justify-self: end;
+    }
+  }
+}
