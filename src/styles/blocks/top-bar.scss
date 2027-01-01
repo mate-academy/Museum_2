@@ -1,0 +1,83 @@
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 20px 0;
+  margin-bottom: 50px;
+
+  @include on-tablet {
+    margin-bottom: 30px;
+  }
+
+  @include on-desktop {
+    margin-bottom: 97px;
+  }
+
+  &__logo {
+    margin-right: auto;
+    display: block;
+    background-image: url(../images/logo.svg);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 124px;
+    height: 40px;
+    cursor: pointer;
+    transition: transform $effectDuration ease;
+    @include hover(transform, scale(1.05));
+  }
+
+  &__lang-switcher {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    min-height: 24px;
+
+    background: transparent;
+    border: none;
+    color: $color-primary;
+    font-family: $font-secondary;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    text-align: center;
+    cursor: pointer;
+    transition: transform $effectDuration ease;
+
+    @include on-tablet {
+      display: inline-flex;
+      order: 1;
+    }
+
+    &::after {
+      content: '';
+      display: block;
+      width: 8px;
+      height: 5px;
+      background-image: url(../images/union.svg);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      transition: transform $effectDuration ease;
+    }
+
+    @include hover(transform, scale(1.05));
+  }
+
+  &__burger {
+    flex-shrink: 0;
+    display: block;
+    background-image: url(../images/menu.svg);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    transition: transform $effectDuration ease;
+    @include hover(transform, scale(1.05));
+  }
+}

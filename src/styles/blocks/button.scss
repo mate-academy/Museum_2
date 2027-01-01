@@ -1,0 +1,65 @@
+.button {
+  @include text-button;
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  width: 100%;
+  height: 60px;
+  padding: 0 auto;
+  border: 1px solid transparent;
+
+  text-decoration: none;
+  transition:
+    background-color $effectDuration ease,
+    border-color $effectDuration ease,
+    color $effectDuration ease;
+
+  &--primary {
+    background-color: $color-accent;
+    color: $color-primary;
+
+    &:hover {
+      background-color: $color-hover;
+    }
+
+    &:active {
+      background-color: $color-pressed;
+    }
+
+    &:disabled,
+    &.button--disabled {
+      border-color: $color-disabled;
+      color: $color-disabled;
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+  }
+
+  &--secondary {
+    background-color: transparent;
+    border-color: $color-accent;
+    color: $color-accent;
+
+    &:hover {
+      border-color: $color-hover;
+      color: $color-hover;
+    }
+
+    &:active {
+      border-color: $color-pressed;
+      color: $color-pressed;
+    }
+
+    &:disabled,
+    &.button--disabled {
+      border-color: $color-disabled;
+      color: $color-disabled;
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+  }
+}
