@@ -1,0 +1,57 @@
+@use '../utils' as *;
+
+.visit {
+  padding-block: 50px;
+  color: $paper;
+  background-color: $green;
+
+  @include tablet {
+    padding-block: 80px;
+  }
+
+  @include desktop {
+    padding-block: 205px;
+    background: $green url('/src/images/visit.webp') left bottom / 578px 800px
+      no-repeat;
+  }
+
+  &__content {
+    @include desktop {
+      width: 670px;
+      margin-left: auto;
+    }
+  }
+
+  &__title {
+    font-size: clamp(38px, 10vw, 56px);
+    line-height: 1;
+
+    span {
+      display: block;
+    }
+
+    @include tablet {
+      font-size: 62px;
+      line-height: 1.17;
+    }
+
+    @include desktop {
+      font-size: 80px;
+      line-height: 1.25;
+    }
+  }
+
+  &__description {
+    max-width: 450px;
+    margin-block: 20px 40px;
+
+    @include tablet {
+      margin-bottom: 58px;
+    }
+
+    @include desktop {
+      max-width: 470px;
+      margin-block: 10px 48px;
+    }
+  }
+}

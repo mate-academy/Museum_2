@@ -1,3 +1,34 @@
-h1 {
-  @extend %h1;
+@use 'utils' as *;
+
+h1,
+h2,
+h3 {
+  font-family: $display;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.title {
+  font-size: 28px;
+
+  @include tablet {
+    font-size: clamp(32px, 5.21vw, 40px);
+  }
+
+  @include desktop {
+    font-size: 48px;
+    line-height: 58px;
+  }
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.15em;
+  transition: text-decoration-color $duration;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration-color: currentColor;
+  }
 }

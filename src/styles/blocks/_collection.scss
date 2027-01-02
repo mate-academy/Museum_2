@@ -1,0 +1,96 @@
+@use '../utils' as *;
+
+.collection {
+  scroll-margin-top: 30px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-block: 90px;
+
+  @include tablet {
+    grid-template-columns: 1fr 210px;
+    column-gap: 20px;
+    align-items: center;
+    margin-block: 100px;
+  }
+
+  @include desktop {
+    grid-template-columns: 1fr 270px;
+    margin-block: 110px;
+  }
+
+  &--events {
+    margin-top: 120px;
+
+    @include tablet {
+      margin-top: 160px;
+    }
+
+    @include desktop {
+      margin-top: 200px;
+    }
+  }
+
+  &--news {
+    @include tablet {
+      margin-top: 120px;
+    }
+
+    @include desktop {
+      margin-top: 110px;
+    }
+  }
+
+  &__items {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 60px;
+    margin-top: 60px;
+
+    @include tablet {
+      @include columns;
+
+      grid-column: 1 / -1;
+      margin-top: 70px;
+    }
+  }
+
+  &--exhibitions &__items {
+    @include tablet {
+      row-gap: 0;
+    }
+
+    @include desktop {
+      margin-top: 69px;
+    }
+  }
+
+  &--events &__items {
+    grid-template-columns: minmax(0, 1fr);
+
+    @include tablet {
+      row-gap: 70px;
+    }
+
+    @include desktop {
+      row-gap: 60px;
+      margin-top: 68px;
+    }
+  }
+
+  &--news &__items {
+    row-gap: 50px;
+
+    @include desktop {
+      margin-top: 53px;
+    }
+  }
+
+  &__more {
+    margin-top: 30px;
+
+    @include tablet {
+      grid-area: 1 / 2;
+      margin-top: 0;
+    }
+  }
+}

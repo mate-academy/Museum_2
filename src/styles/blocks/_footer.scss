@@ -1,0 +1,91 @@
+@use '../utils' as *;
+
+.footer {
+  padding-block: 34px 25px;
+  color: $paper;
+  background-color: $green;
+
+  @include tablet {
+    padding-top: 50px;
+  }
+
+  address {
+    font-style: normal;
+
+    a[href^='tel:'] {
+      white-space: nowrap;
+    }
+  }
+
+  &__columns {
+    display: grid;
+    gap: 50px;
+
+    @include tablet {
+      grid-template-columns: minmax(200px, 1fr) minmax(156px, 1fr) 1fr;
+      gap: 30px;
+    }
+  }
+
+  &__title {
+    margin-bottom: 10px;
+    font-size: 18px;
+    line-height: 1.5;
+
+    @include tablet {
+      margin-bottom: 30px;
+      font-size: 20px;
+    }
+  }
+
+  &__hours {
+    padding: 0;
+    list-style: none;
+  }
+
+  &__nav {
+    display: grid;
+    gap: 4px;
+    justify-items: start;
+
+    @include tablet {
+      gap: 10px;
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+
+    margin-top: 55px;
+
+    font-size: 14px;
+    line-height: 20px;
+
+    @include desktop {
+      gap: 102px;
+      margin-top: 65px;
+    }
+
+    small {
+      font-size: inherit;
+    }
+  }
+
+  &__up {
+    flex: none;
+
+    width: 30px;
+    height: 30px;
+    margin-left: auto;
+
+    background: url('/src/images/icons/up.svg') center / contain no-repeat;
+
+    transition: transform $duration;
+
+    &:hover {
+      transform: translateY(-5px);
+    }
+  }
+}

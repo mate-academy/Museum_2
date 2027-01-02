@@ -1,0 +1,89 @@
+@use '../utils' as *;
+
+.button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+
+  font-weight: 600;
+  line-height: 1;
+  color: $paper;
+  text-align: center;
+
+  background-color: $accent;
+
+  transition:
+    background-color $duration,
+    color $duration;
+
+  @include tablet {
+    width: min(330px, 100%);
+  }
+
+  @include desktop {
+    width: 270px;
+  }
+
+  &:hover {
+    background-color: $hover;
+  }
+
+  &:active {
+    background-color: $pressed;
+  }
+
+  &:disabled {
+    cursor: default;
+    background-color: $disabled;
+  }
+
+  &:focus-visible {
+    outline-color: $accent;
+  }
+
+  &--outline {
+    border-color: currentColor;
+    color: $accent;
+    background-color: transparent;
+
+    &::after {
+      content: '';
+
+      flex: none;
+
+      width: 20px;
+      height: 20px;
+
+      background-color: currentColor;
+
+      mask: url('/src/images/icons/arrow.svg') center / contain no-repeat;
+
+      transition: transform $duration;
+    }
+
+    &:hover {
+      color: $hover;
+      background-color: transparent;
+
+      &::after {
+        transform: translateX(4px);
+      }
+    }
+
+    &:active {
+      color: $pressed;
+      background-color: transparent;
+    }
+
+    &:disabled {
+      color: $disabled;
+      background-color: transparent;
+    }
+  }
+}

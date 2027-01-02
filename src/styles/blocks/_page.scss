@@ -1,0 +1,108 @@
+@use '../utils' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+}
+
+button,
+select,
+input,
+dialog {
+  padding: 0;
+  border: 0;
+
+  font: inherit;
+  color: inherit;
+
+  background: none;
+}
+
+button,
+select,
+a {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+.page {
+  scroll-behavior: smooth;
+  font:
+    16px/1.5 Raleway,
+    Arial,
+    sans-serif;
+  color: $ink;
+  background: $paper;
+
+  &:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  &__notice {
+    position: fixed;
+    z-index: 1;
+    bottom: 24px;
+    inset-inline: 20px;
+
+    width: fit-content;
+    margin: auto;
+    padding: 12px 20px;
+
+    color: $ink;
+
+    background: $paper;
+    box-shadow: 0 4px 24px #0002;
+  }
+}
+
+.container {
+  width: calc(100% - 40px);
+  max-width: 1170px;
+  margin-inline: auto;
+
+  @include tablet {
+    width: calc(100% - 78px);
+  }
+
+  @include desktop {
+    width: calc(100% - 110px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}

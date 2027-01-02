@@ -1,0 +1,154 @@
+@use '../utils' as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+
+  &__media {
+    cursor: zoom-in;
+
+    position: relative;
+
+    overflow: hidden;
+
+    aspect-ratio: 280 / 356;
+    width: 100%;
+    margin-bottom: 20px;
+
+    @include tablet {
+      aspect-ratio: 330 / 420;
+      margin-bottom: 30px;
+    }
+
+    @include desktop {
+      aspect-ratio: 570 / 484;
+      margin-bottom: 20px;
+    }
+  }
+
+  &__image {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform $duration;
+
+    &--angel {
+      height: 108.2%;
+      object-position: 30% top;
+
+      @include desktop {
+        height: 100%;
+        object-position: center;
+      }
+    }
+
+    &--cat {
+      @include desktop {
+        height: 142%;
+        object-fit: fill;
+      }
+    }
+  }
+
+  &__media:hover &__image,
+  &__media:focus-visible &__image {
+    transform: scale(1.06);
+  }
+
+  &__date {
+    margin-bottom: 10px;
+    color: $accent;
+  }
+
+  &__title {
+    margin-bottom: 20px;
+    font-size: 20px;
+
+    @include tablet {
+      font-size: clamp(20px, 3.13vw, 24px);
+    }
+  }
+
+  &__description {
+    color: $gray;
+  }
+
+  &__button {
+    margin-top: 30px;
+
+    @include tablet {
+      margin-top: 38px;
+    }
+
+    @include desktop {
+      margin-top: 50px;
+    }
+  }
+
+  &--exhibition {
+    @include tablet {
+      display: grid;
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+  }
+
+  &--event {
+    @include tablet {
+      @include columns;
+
+      align-items: start;
+    }
+
+    @include desktop {
+      grid-template-columns: 370px 570px;
+    }
+  }
+
+  &--event &__media {
+    aspect-ratio: 370 / 475;
+
+    @include tablet {
+      margin-bottom: 0;
+    }
+  }
+
+  &--event &__button {
+    @include tablet {
+      margin-top: 50px;
+    }
+
+    @include desktop {
+      margin-top: 52px;
+    }
+  }
+
+  &--news &__media {
+    aspect-ratio: 1;
+
+    @include desktop {
+      aspect-ratio: 570 / 370;
+    }
+  }
+
+  &--news &__date {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: $ink;
+  }
+
+  &--news &__title {
+    font-size: 20px;
+
+    @include tablet {
+      line-height: 1.5;
+    }
+  }
+}
