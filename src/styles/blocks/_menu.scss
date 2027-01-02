@@ -1,0 +1,109 @@
+@use '../utils' as *;
+
+.menu {
+  overscroll-behavior: contain;
+
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+
+  color: $paper;
+
+  background-color: $green;
+
+  &[open] {
+    animation: reveal $duration ease-out;
+  }
+
+  &__panel {
+    min-height: 100%;
+    padding-bottom: 40px;
+
+    @include tablet {
+      padding-bottom: 496px;
+      background: url('/src/images/menu.webp') center bottom / 422px 466px
+        no-repeat;
+    }
+
+    @include desktop {
+      min-height: max(800px, 100%);
+      padding-bottom: 108px;
+      background-position: right bottom;
+      background-size: 624px 697px;
+    }
+  }
+
+  &__content {
+    margin-top: 10px;
+
+    @include tablet {
+      margin-top: 30px;
+    }
+
+    @include desktop {
+      width: 570px;
+      margin-top: 13px;
+    }
+  }
+
+  &__info {
+    display: grid;
+    gap: 20px;
+
+    @include tablet {
+      grid-template-columns: 210px 1fr;
+      gap: 30px;
+    }
+
+    @include desktop {
+      grid-template-columns: 170px 1fr;
+    }
+
+    dt {
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    dd {
+      font-weight: 600;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+
+    margin-block: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid currentColor;
+
+    font: 700 20px/1.5 $display;
+
+    @include tablet {
+      gap: 30px;
+
+      margin-block: 50px;
+      padding-bottom: 50px;
+
+      font-size: 48px;
+      line-height: 1.2;
+    }
+
+    @include desktop {
+      gap: 60px;
+      margin-block: 70px 60px;
+      padding-bottom: 60px;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    transform: translateY(-12px);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,71 @@
+@use '../utils' as *;
+
+.digest {
+  display: grid;
+  row-gap: 20px;
+  margin-block: 120px 80px;
+
+  @include tablet {
+    margin-block: 160px 128px;
+  }
+
+  @include desktop {
+    @include columns;
+
+    row-gap: 50px;
+    margin-block: 200px;
+  }
+
+  &__description {
+    max-width: 570px;
+  }
+
+  &__form {
+    display: grid;
+    gap: 30px;
+    max-width: 450px;
+    margin-top: 30px;
+
+    @include desktop {
+      gap: 40px;
+      max-width: 470px;
+      margin-top: 0;
+    }
+  }
+
+  &__email {
+    width: 100%;
+    height: 28px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid;
+    border-radius: 0;
+
+    font-weight: 700;
+
+    caret-color: $accent;
+
+    transition: color $duration;
+
+    &::placeholder {
+      font-weight: 400;
+      color: currentColor;
+      opacity: 1;
+    }
+
+    &:hover,
+    &:focus {
+      color: $accent;
+      outline: none;
+    }
+
+    &:focus::placeholder {
+      color: transparent;
+    }
+
+    &:autofill {
+      box-shadow: inset 0 0 0 40px $paper;
+
+      -webkit-text-fill-color: $ink;
+    }
+  }
+}

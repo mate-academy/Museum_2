@@ -1,0 +1,89 @@
+@use '../utils' as *;
+
+.top-bar {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  height: 80px;
+
+  @include tablet {
+    gap: 40px;
+    height: 77px;
+  }
+
+  @include desktop {
+    height: 90px;
+  }
+
+  &__logo {
+    margin-right: auto;
+    transition: opacity $duration;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+
+  &__toggle {
+    width: 40px;
+    height: 44px;
+    margin-inline: -5px -8px;
+
+    background: url('/src/images/icons/menu.svg') center / 30px no-repeat;
+
+    transition: transform $duration;
+
+    @include tablet {
+      margin-right: -5px;
+    }
+
+    &--close {
+      background-image: url('/src/images/icons/close.svg');
+    }
+
+    &:hover {
+      transform: scale(1.15);
+    }
+  }
+
+  &__language {
+    display: none;
+
+    width: 36px;
+    height: 44px;
+
+    font-weight: 500;
+
+    appearance: none;
+    background: url('/src/images/icons/dropdown.svg') right center / 10px
+      no-repeat;
+
+    transition: opacity $duration;
+
+    &:hover {
+      opacity: 0.7;
+    }
+
+    option {
+      color: $ink;
+      background-color: $paper;
+    }
+
+    .top-bar--menu & {
+      display: block;
+      order: -1;
+    }
+
+    @include tablet {
+      display: block;
+
+      .top-bar--menu & {
+        order: 0;
+      }
+    }
+  }
+
+  &--menu &__logo {
+    order: -2;
+  }
+}

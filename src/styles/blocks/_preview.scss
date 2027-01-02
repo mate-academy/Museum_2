@@ -1,0 +1,36 @@
+@use '../utils' as *;
+
+.preview {
+  max-width: 92vw;
+  max-height: 90dvh;
+
+  &::backdrop {
+    background: rgba($ink, 0.9);
+  }
+
+  img {
+    max-width: 100%;
+    max-height: 90dvh;
+    object-fit: contain;
+  }
+
+  &__close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    width: 44px;
+    height: 44px;
+
+    color: $paper;
+
+    background: $green url('/src/images/icons/close.svg') center / 30px
+      no-repeat;
+
+    transition: background-color $duration;
+
+    &:hover {
+      background-color: $accent;
+    }
+  }
+}
